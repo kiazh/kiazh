@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/bonsai.yml'
+      - '.github/scripts/shape-bonsai.py'
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:

@@ -19,7 +19,7 @@ dna.write_text(insert_before(
     """    Object.assign(dna, {
         style: 'slanted',
         species: 'juniper',
-        palettes: ['Shell', 'default', 'default'],
+        palettes: ['Copper', 'Amber', 'Persimmon'],
         baseRadius: 16,
         rootFlare: 4,
         foliage: 0.84,
@@ -88,4 +88,22 @@ thickness.write_text(insert_before(
     thickness.read_text(),
     "    }\n}\n",
     "        if (!s.twig && s.order > 0) s.radius *= 0.72;\n",
+))
+
+palette = renderer / "palette.js"
+source = insert_before(
+    palette.read_text(),
+    "function rampFor(",
+    '''Object.assign(exports.LANG_RAMPS, {
+    Copper: ['#4f231f', '#8b3b2b', '#c06436', '#ed9c58'],
+    Amber: ['#503022', '#965b2e', '#d3903d', '#ffcb72'],
+    Persimmon: ['#4f2029', '#963b42', '#d5634c', '#ffa06a'],
+});
+''',
+)
+old_pot = "9: '#4f2a1d', 10: '#77402a', 11: '#a05c3b'"
+if source.count(old_pot) != 1:
+    raise SystemExit("Could not locate the pinned renderer's pot colors")
+palette.write_text(source.replace(
+    old_pot, "9: '#272137', 10: '#443657', 11: '#68557d'"
 ))
