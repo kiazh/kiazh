@@ -19,5 +19,42 @@ jobs:
   grow:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: egorthinks/git-bonsai@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: egorthinks/git-bonsai
+          ref: d968719b0071aba5aeec8373019ddf70214af706
+          path: .git-bonsai
+          persist-credentials: false
+      - name: Grow an upright bonsai with a full canopy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          dna = Path(".git-bonsai/dist/src/dna.js")
+          source = dna.read_text()
+          marker = "    const leanBands = {"
+          if source.count(marker) != 1:
+              raise SystemExit("Could not locate the pinned renderer's style selection")
+
+          override = (
+              "    style = 'broom';\n"
+              "    foliage = Math.max(foliage, 0.9);\n"
+              "    branchChance = Math.max(branchChance, 0.62);\n"
+          )
+          dna.write_text(source.replace(marker, override + marker))
+          PY
+          node .git-bonsai/dist/src/cli.js --user "$GITHUB_REPOSITORY_OWNER" --out output --season summer
+      - name: Publish the bonsai
+        run: |
+          git add output/bonsai.svg output/bonsai.png output/bonsai.gif output/bonsai-growth.gif
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update the profile bonsai'
+          git pull --rebase origin main
+          git push origin HEAD:main
