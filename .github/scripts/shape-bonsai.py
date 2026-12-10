@@ -87,7 +87,7 @@ thickness = renderer / "thickness.js"
 thickness.write_text(insert_before(
     thickness.read_text(),
     "    }\n}\n",
-    "        if (!s.twig && s.order > 0) s.radius *= 0.72;\n",
+    "        if (!s.twig && s.order > 0) s.radius = Math.max(0.7, s.radius * 0.49);\n",
 ))
 
 palette = renderer / "palette.js"
