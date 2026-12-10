@@ -9,5 +9,7 @@
 ---
 
 <p align="center">
-  <img src="assets/juniper-bonsai.png" width="400" alt="Pixel-art juniper bonsai with layered green branches and a twisted trunk" />
+  <a href="https://github.com/egorthinks/git-bonsai">
+    <img src="output/juniper/bonsai.gif" width="400" alt="Animated juniper bonsai with open green branch tiers and a twisted trunk" />
+  </a>
 </p>
