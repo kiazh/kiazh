@@ -67,10 +67,16 @@ skeleton.write_text(source[:start] + """    // Train one curved trunk, then give
         parent = addSegment(trunk[i], point, parent, 0);
         const tier = tiers.find(({ at }) => at === i + 1);
         if (!tier) return;
-        const branch = addSegment(point, tier.elbow, parent, 1);
+        const [elbowX, elbowY] = tier.elbow;
+        const [trunkX, trunkY] = point;
+        const shoulder = [trunkX * 0.68 + elbowX * 0.32, trunkY * 0.68 + elbowY * 0.32 + 8];
+        const branch = addSegment(point, shoulder, parent, 1);
+        const fork = addSegment(shoulder, tier.elbow, branch, 1);
         for (const [x, y] of tier.tips) {
-            const segIdx = addSegment(tier.elbow, [x, y], branch, 2);
-            padSites.push({ x, y, segIdx, order: 2 });
+            const twig = [elbowX * 0.4 + x * 0.6, elbowY * 0.4 + y * 0.6 + 4];
+            const twigBase = addSegment(tier.elbow, twig, fork, 2);
+            const segIdx = addSegment(twig, [x, y], twigBase, 3);
+            padSites.push({ x, y, segIdx, order: 3 });
         }
     });
 
@@ -87,7 +93,7 @@ thickness = renderer / "thickness.js"
 thickness.write_text(insert_before(
     thickness.read_text(),
     "    }\n}\n",
-    "        if (!s.twig && s.order > 0) s.radius = Math.max(0.7, s.radius * 0.49);\n",
+    "        if (!s.twig && s.order > 0) s.radius = Math.max(0.5, s.radius * 0.28);\n",
 ))
 
 palette = renderer / "palette.js"
