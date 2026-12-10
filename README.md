@@ -9,7 +9,5 @@
 ---
 
 <p align="center">
-  <a href="https://github.com/egorthinks/git-bonsai">
-    <img src="output/bonsai.gif" width="288" alt="Pixel-art bonsai grown from my GitHub contributions" />
-  </a>
+  <img src="assets/juniper-bonsai.png" width="400" alt="Pixel-art juniper bonsai with layered green branches and a twisted trunk" />
 </p>
