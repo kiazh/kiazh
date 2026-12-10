@@ -1,12 +1,15 @@
-<samp>
-    <h3>Hi, I'm Kiarad.</h3>
+<h3>Hi, I'm Kiarad.</h3>
 
-I'm a second-year Mathematical Physics student at the University of Waterloo</a>.
-    <br /><br />
+<p><samp>I'm a second-year Mathematical Physics student at the University of Waterloo.</samp></p>
 
-Most of my interests revolve around understanding systems at a fundamental level, whether that's physics, embedded systems, philosophy, or machine learning.
-    <br /><br />
+<p><samp>Most of my interests revolve around understanding systems at a fundamental level, whether that's physics, embedded systems, philosophy, or machine learning.</samp></p>
 
-If this sounds interesting to you, feel free to contact me @kia.zheidari@gmail.com
-    <br /><br /> 
-</samp>
+<p><samp>If this sounds interesting to you, feel free to contact me @<a href="mailto:kia.zheidari@gmail.com">kia.zheidari@gmail.com</a></samp></p>
+
+---
+
+<p align="center">
+  <a href="https://github.com/egorthinks/git-bonsai">
+    <img src="output/bonsai.gif" width="288" alt="Pixel-art bonsai grown from my GitHub contributions" />
+  </a>
+</p>
