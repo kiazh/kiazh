@@ -10,6 +10,6 @@
 
 <p align="center">
   <a href="https://github.com/egorthinks/git-bonsai">
-    <img src="output/juniper/bonsai-animated.svg" width="400" alt="Animated twin-trunk juniper bonsai with layered blue-green foliage" />
+    <img src="output/juniper/bonsai.gif" width="400" alt="Twin-trunk juniper bonsai swaying in the wind" />
   </a>
 </p>
